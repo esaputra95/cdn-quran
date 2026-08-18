@@ -1,0 +1,22 @@
+{
+  "name": "cdn-quran",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Quran mushaf static asset pipeline for ready SVG, layout JSON, and CDN publishing.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build:mushaf-assets": "node --disable-warning=ExperimentalWarning scripts/build-mushaf-assets.ts",
+    "build:mushaf-webp": "node --disable-warning=ExperimentalWarning scripts/build-mushaf-webp.ts",
+    "build:tafsir-assets": "node --disable-warning=ExperimentalWarning scripts/build-tafsir-assets.ts",
+    "prepare:tafsir-r2-upload": "node --disable-warning=ExperimentalWarning scripts/prepare-tafsir-r2-upload.ts",
+    "validate:mushaf-assets": "node --disable-warning=ExperimentalWarning scripts/validate-mushaf-assets.ts",
+    "validate:tafsir-assets": "node --disable-warning=ExperimentalWarning scripts/validate-tafsir-assets.ts",
+    "qa:mushaf-assets": "node --disable-warning=ExperimentalWarning scripts/generate-visual-qa.ts",
+    "publish:mushaf-assets": "node --disable-warning=ExperimentalWarning scripts/publish-mushaf-assets.ts",
+    "upload:r2": "node --disable-warning=ExperimentalWarning scripts/upload-r2-s3.ts",
+    "upload:tafsir-assets": "R2_SOURCE_ROOT=dist/tafsir R2_INCLUDE_ALL_FILES=1 node --disable-warning=ExperimentalWarning scripts/upload-r2-s3.ts"
+  }
+}
